@@ -1,0 +1,949 @@
+```html
+
+<!DOCTYPE html>
+
+<html lang="uk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Духовний світ давніх слов'ян</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            font-family: 'Georgia', serif;
+
+        }
+
+
+
+        body {
+
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364);
+
+            background-size: 400% 400%;
+
+            animation: gradient 15s ease infinite;
+
+            color: #f0e6d6;
+
+            min-height: 100vh;
+
+        }
+
+
+
+        @keyframes gradient {
+
+            0% { background-position: 0% 50%; }
+
+            50% { background-position: 100% 50%; }
+
+            100% { background-position: 0% 50%; }
+
+        }
+
+
+
+        .container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 20px;
+
+        }
+
+
+
+        /* Хедер */
+
+        .main-header {
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            background: rgba(25, 25, 35, 0.95);
+
+            border-radius: 20px;
+
+            margin: 30px 0;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border: 3px solid #d4af37;
+
+        }
+
+
+
+        .main-header::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            height: 5px;
+
+            background: linear-gradient(90deg, #d4af37, #ffd700, #d4af37);
+
+            animation: shine 3s infinite;
+
+        }
+
+
+
+        @keyframes shine {
+
+            0% { transform: translateX(-100%); }
+
+            100% { transform: translateX(100%); }
+
+        }
+
+
+
+        .main-title {
+
+            font-size: 4.5em;
+
+            background: linear-gradient(45deg, #d4af37, #ffd700, #f0e6d6);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+
+            margin-bottom: 20px;
+
+            animation: titleGlow 4s ease-in-out infinite;
+
+        }
+
+
+
+        @keyframes titleGlow {
+
+            0%, 100% { text-shadow: 3px 3px 10px rgba(212, 175, 55, 0.5); }
+
+            50% { text-shadow: 3px 3px 20px rgba(212, 175, 55, 0.8); }
+
+        }
+
+
+
+        .subtitle {
+
+            font-size: 1.8em;
+
+            color: #d4af37;
+
+            font-style: italic;
+
+            margin-bottom: 30px;
+
+        }
+
+
+
+        /* Навігація */
+
+        .nav-container {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 15px;
+
+            margin: 40px 0;
+
+        }
+
+
+
+        .nav-item {
+
+            background: linear-gradient(135deg, #2c1810, #8b4513);
+
+            padding: 25px 20px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+            border: 2px solid #d4af37;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .nav-item::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: -100%;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+
+            transition: left 0.5s;
+
+        }
+
+
+
+        .nav-item:hover::before {
+
+            left: 100%;
+
+        }
+
+
+
+        .nav-item:hover {
+
+            transform: translateY(-10px) scale(1.05);
+
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+
+            background: linear-gradient(135deg, #8b4513, #d2691e);
+
+        }
+
+
+
+        .nav-text {
+
+            font-size: 1.3em;
+
+            font-weight: bold;
+
+            color: #ffd700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+        }
+
+
+
+        /* Секції контенту */
+
+        .content-section {
+
+            background: rgba(25, 25, 35, 0.9);
+
+            padding: 50px 40px;
+
+            border-radius: 20px;
+
+            margin: 40px 0;
+
+            border: 2px solid #d4af37;
+
+            display: none;
+
+            animation: sectionAppear 0.8s ease-out;
+
+        }
+
+
+
+        @keyframes sectionAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(50px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+
+        .content-section.active {
+
+            display: block;
+
+        }
+
+
+
+        .section-title {
+
+            font-size: 3em;
+
+            text-align: center;
+
+            color: #ffd700;
+
+            margin-bottom: 40px;
+
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+            position: relative;
+
+        }
+
+
+
+        .section-title::after {
+
+            content: '';
+
+            display: block;
+
+            width: 100px;
+
+            height: 3px;
+
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+
+            margin: 20px auto;
+
+        }
+
+
+
+        /* Сітки */
+
+        .gods-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+            gap: 30px;
+
+            margin-top: 40px;
+
+        }
+
+
+
+        .god-card {
+
+            background: linear-gradient(135deg, #2c1810, #5d4037);
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            transition: all 0.5s ease;
+
+            border: 1px solid #d4af37;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .god-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: -50%;
+
+            left: -50%;
+
+            width: 200%;
+
+            height: 200%;
+
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+
+            transform: rotate(45deg);
+
+            transition: all 0.5s ease;
+
+        }
+
+
+
+        .god-card:hover::before {
+
+            transform: rotate(0deg);
+
+        }
+
+
+
+        .god-card:hover {
+
+            transform: translateY(-15px) rotate(2deg);
+
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+
+        }
+
+
+
+        .god-name {
+
+            font-size: 2.2em;
+
+            color: #ffd700;
+
+            margin-bottom: 20px;
+
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+        }
+
+
+
+        .god-domain {
+
+            font-size: 1.3em;
+
+            color: #d4af37;
+
+            font-style: italic;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .symbols-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 25px;
+
+            margin-top: 40px;
+
+        }
+
+
+
+        .symbol-card {
+
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            transition: all 0.4s ease;
+
+            border: 1px solid #4fc3f7;
+
+        }
+
+
+
+        .symbol-card:hover {
+
+            transform: scale(1.05);
+
+            box-shadow: 0 10px 25px rgba(79, 195, 247, 0.3);
+
+        }
+
+
+
+        /* Футер */
+
+        .main-footer {
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background: rgba(25, 25, 35, 0.95);
+
+            border-radius: 15px;
+
+            margin-top: 60px;
+
+            border-top: 3px solid #d4af37;
+
+        }
+
+
+
+        .footer-text {
+
+            font-size: 1.2em;
+
+            color: #d4af37;
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        /* Декоративні елементи */
+
+        .symbols-row {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 30px;
+
+            margin: 40px 0;
+
+            flex-wrap: wrap;
+
+        }
+
+
+
+        .symbol {
+
+            font-size: 3em;
+
+            animation: symbolFloat 4s ease-in-out infinite;
+
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+
+        }
+
+
+
+        @keyframes symbolFloat {
+
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+
+            50% { transform: translateY(-20px) rotate(10deg); }
+
+        }
+
+
+
+        .symbol:nth-child(2) { animation-delay: 0.5s; }
+
+        .symbol:nth-child(3) { animation-delay: 1s; }
+
+        .symbol:nth-child(4) { animation-delay: 1.5s; }
+
+        .symbol:nth-child(5) { animation-delay: 2s; }
+
+
+
+        /* Адаптивність */
+
+        @media (max-width: 768px) {
+
+            .main-title { font-size: 2.8em; }
+
+            .subtitle { font-size: 1.3em; }
+
+            .section-title { font-size: 2.2em; }
+
+            .nav-container { grid-template-columns: 1fr; }
+
+            .gods-grid { grid-template-columns: 1fr; }
+
+            .content-section { padding: 30px 20px; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="main-header">
+
+            <h1 class="main-title">ДУХОВНИЙ СВІТ ДАВНІХ СЛОВ'ЯН</h1>
+
+            <div class="subtitle">Відкрийте містичний світ вірувань та традицій наших предків</div>
+
+            
+
+            <div class="symbols-row">
+
+                <div class="symbol">☀️</div>
+
+                <div class="symbol">🌙</div>
+
+                <div class="symbol">⚡</div>
+
+                <div class="symbol">🔥</div>
+
+                <div class="symbol">🌳</div>
+
+            </div>
+
+        </header>
+
+
+
+        <nav class="nav-container">
+
+            <div class="nav-item" onclick="showSection('gods')">
+
+                <div class="nav-text">Пантеон Богів</div>
+
+            </div>
+
+            <div class="nav-item" onclick="showSection('rituals')">
+
+                <div class="nav-text">Обряди та Ритуали</div>
+
+            </div>
+
+            <div class="nav-item" onclick="showSection('symbols')">
+
+                <div class="nav-text">Сакральні Символи</div>
+
+            </div>
+
+            <div class="nav-item" onclick="showSection('world')">
+
+                <div class="nav-text">Картина Світу</div>
+
+            </div>
+
+        </nav>
+
+
+
+        <!-- Секція Богів -->
+
+        <section id="gods" class="content-section active">
+
+            <h2 class="section-title">ПАНТЕОН СЛОВ'ЯНСЬКИХ БОГІВ</h2>
+
+            <p style="text-align: center; font-size: 1.3em; margin-bottom: 40px; color: #d4af37;">
+
+                Верховні божества, що керували силами природи та долями людей
+
+            </p>
+
+            
+
+            <div class="gods-grid">
+
+                <div class="god-card">
+
+                    <div class="god-name">ПЕРУН</div>
+
+                    <div class="god-domain">Бог Грому та Воїнської Доблесті</div>
+
+                    <p>Верховний бог-громовержець, покровитель князів та воїнів. Його символ - сокира або молот.</p>
+
+                </div>
+
+                <div class="god-card">
+
+                    <div class="god-name">ДАЖБОГ</div>
+
+                    <div class="god-domain">Бог Сонця та Родючості</div>
+
+                    <p>Дарував тепло, світло та життя. Його вважали предком усіх слов'янських народів.</p>
+
+                </div>
+
+                <div class="god-card">
+
+                    <div class="god-name">ВЕЛЕС</div>
+
+                    <div class="god-domain">Бог Багатства та Мудрості</div>
+
+                    <p>Покровитель скотарства, торгівлі та мистецтв. Володар підземного світу та знань.</p>
+
+                </div>
+
+                <div class="god-card">
+
+                    <div class="god-name">МОКОШ</div>
+
+                    <div class="god-domain">Богиня Долі та Ремесла</div>
+
+                    <p>Єдина жіноча богиня у пантеоні. Покровителька прядіння, родючості та жіночої долі.</p>
+
+                </div>
+
+                <div class="god-card">
+
+                    <div class="god-name">СВАРОГ</div>
+
+                    <div class="god-domain">Бог-Коваль Всесвіту</div>
+
+                    <p>Творець Землі та Неба, батько багатьох богів. Уособлення творчої енергії та ремесла.</p>
+
+                </div>
+
+                <div class="god-card">
+
+                    <div class="god-name">ЛАДА</div>
+
+                    <div class="god-domain">Богиня Любові та Краси</div>
+
+                    <p>Втілення жіночності, гармонії та весняного відродження. Покровителька шлюбу та родини.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Секція Символів -->
+
+        <section id="symbols" class="content-section">
+
+            <h2 class="section-title">САКРАЛЬНІ СИМВОЛИ ТА ОБЕРЕГИ</h2>
+
+            <p style="text-align: center; font-size: 1.3em; margin-bottom: 40px; color: #d4af37;">
+
+                Містичні знаки, що захищали та надавали силу нашим предкам
+
+            </p>
+
+            
+
+            <div class="symbols-grid">
+
+                <div class="symbol-card">
+
+                    <div style="font-size: 3em; margin-bottom: 15px;">⛎</div>
+
+                    <h3 style="color: #4fc3f7; margin-bottom: 10px;">КОЛАРД</h3>
+
+                    <p>Сонячний символ вічного циклу життя, родючості та відродження.</p>
+
+                </div>
+
+                <div class="symbol-card">
+
+                    <div style="font-size: 3em; margin-bottom: 15px;">✸</div>
+
+                    <h3 style="color: #4fc3f7; margin-bottom: 10px;">АГНІЦЬ</h3>
+
+                    <p>Вогненний оберіг, що захищав від злих духів та негативної енергії.</p>
+
+                </div>
+
+                <div class="symbol-card">
+
+                    <div style="font-size: 3em; margin-bottom: 15px;">❂</div>
+
+                    <h3 style="color: #4fc3f7; margin-bottom: 10px;">ОДОЛЕНЬ</h3>
+
+                    <p>Травневий символ, що надавав цілющої сили та захищав від хвороб.</p>
+
+                </div>
+
+                <div class="symbol-card">
+
+                    <div style="font-size: 3em; margin-bottom: 15px;">⌘</div>
+
+                    <h3 style="color: #4fc3f7; margin-bottom: 10px;">РОДИМИЧ</h3>
+
+                    <p>Символ родової пам'яті та зв'язку з предками, охоронець родини.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Інші секції -->
+
+        <section id="rituals" class="content-section">
+
+            <h2 class="section-title">ОБРЯДИ ТА РИТУАЛИ</h2>
+
+            <div style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+
+                <p>Слов'яни проводили ритуали, пов'язані з природними циклами:</p>
+
+                <p>🌞 Коляда - зимове сонцестояння</p>
+
+                <p>🔥 Іван Купала - літнє сонцестояння</p>
+
+                <p>🌙 Трійця - весняне поминання предків</p>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="world" class="content-section">
+
+            <h2 class="section-title">СЛОВ'ЯНСЬКА КАРТИНА СВІТУ</h2>
+
+            <div style="text-align: center; font-size: 1.2em; line-height: 1.8;">
+
+                <p>🌍 <strong>ЯВ</strong> - світ живих, реальність</p>
+
+                <p>⚡ <strong>ПРАВ</strong> - світ богів та законів</p>
+
+                <p>🌑 <strong>НАВ</strong> - світ предків та темних сил</p>
+
+                <p style="margin-top: 20px; color: #d4af37;">Три світи поєднував Світовий Дуб - axis mundi</p>
+
+            </div>
+
+        </section>
+
+
+
+        <footer class="main-footer">
+
+            <div class="footer-text">© 2025 Духовна спадщина давніх слов'ян ( 6 Римляни 3 команда) </div>
+
+            <div class="footer-text">Збережемо мудрість предків для майбутніх поколінь</div>
+
+        </footer>
+
+    </div>
+
+
+
+    <script>
+
+        function showSection(sectionId) {
+
+            // Приховуємо всі секції
+
+            const sections = document.querySelectorAll('.content-section');
+
+            sections.forEach(section => {
+
+                section.classList.remove('active');
+
+            });
+
+            
+
+            // Показуємо обрану секцію
+
+            const targetSection = document.getElementById(sectionId);
+
+            targetSection.classList.add('active');
+
+            
+
+            // Плавний скрол до секції
+
+            targetSection.scrollIntoView({ 
+
+                behavior: 'smooth',
+
+                block: 'start'
+
+            });
+
+        }
+
+
+
+        // Додаємо ефект паралакса для фону
+
+        document.addEventListener('mousemove', (e) => {
+
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+
+            document.body.style.backgroundPosition = `${50 + moveX}% ${50 + moveY}%`;
+
+        });
+
+
+
+        // Ініціалізація - показуємо першу секцію
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            showSection('gods');
+
+        });
+
+
+
+        // Додаємо випадкову анімацію символам
+
+        setInterval(() => {
+
+            const symbols = document.querySelectorAll('.symbol');
+
+            symbols.forEach(symbol => {
+
+                symbol.style.animationDelay = `${Math.random() * 2}s`;
+
+            });
+
+        }, 5000);
+
+    </script>
+
+</body>
+
+</html>
